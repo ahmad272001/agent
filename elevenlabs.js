@@ -1,7 +1,7 @@
 const AGENT_ID = 'agent_1801k6mprs28e59vt6rg1z6hq7e7';
 const OPEN_IN_NEW_TAB = true;
 const WIDGET_POSITION = 'bottom-right';
-const BASE_URL = 'https://signize.us/'; // Must end with slash or be sanitized below
+const BASE_URL = 'https://signage.com/'; // Must end with slash or be sanitized below
 
 function injectElevenLabsWidget() {
   const ID = 'elevenlabs-convai-widget';
