@@ -46,7 +46,7 @@ function injectElevenLabsWidget() {
     event.detail.config.clientTools = {
       Mockup_Quote: ({ url }) => navigateToUrl(url),
 
-      indoorsign: ({ url }) => navigateToUrl(url),
+      Indoorsign: ({ url }) => navigateToUrl(url),
 
       outdoorsign: ({ url }) => navigateToUrl(url),
     };
