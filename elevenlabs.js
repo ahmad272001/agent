@@ -3,9 +3,26 @@ const OPEN_IN_NEW_TAB = true;
 const WIDGET_POSITION = 'bottom-right';
 const BASE_URL = 'https://signage.com/'; // Must end with slash or be sanitized below
 
+function navigateToUrl(url) {
+  console.log('🔗 Redirect called with:', url);
+
+  let fullUrl = url;
+  if (!url.startsWith('http')) {
+    const baseUrl = BASE_URL.replace(/\/+$/, '');
+    fullUrl = `${baseUrl}/${url.replace(/^\/+/, '')}`;
+  }
+
+  console.log('🌍 Navigating to:', fullUrl);
+
+  if (OPEN_IN_NEW_TAB) {
+    window.open(fullUrl, '_blank', 'noopener,noreferrer');
+  } else {
+    window.location.href = fullUrl;
+  }
+}
+
 function injectElevenLabsWidget() {
   const ID = 'elevenlabs-convai-widget';
-
   if (document.getElementById(ID)) return;
 
   // Load ElevenLabs widget script
@@ -27,23 +44,11 @@ function injectElevenLabsWidget() {
   // Define custom tools
   widget.addEventListener('elevenlabs-convai:call', (event) => {
     event.detail.config.clientTools = {
-      Mockup_Quote: ({ url }) => {
-        console.log('🔗 Redirect called with:', url);
+      Mockup_Quote: ({ url }) => navigateToUrl(url),
 
-        let fullUrl = url;
-        if (!url.startsWith('http')) {
-          const baseUrl = BASE_URL.replace(/\/+$/, ''); // remove trailing slashes
-          fullUrl = `${baseUrl}/${url.replace(/^\/+/, '')}`; // ensure clean join
-        }
+      indoorsign: ({ url }) => navigateToUrl(url),
 
-        console.log('🌍 Navigating to:', fullUrl);
-
-        if (OPEN_IN_NEW_TAB) {
-          window.open(fullUrl, '_blank', 'noopener,noreferrer');
-        } else {
-          window.location.href = fullUrl;
-        }
-      }
+      outdoorsign: ({ url }) => navigateToUrl(url),
     };
   });
 
